@@ -1,480 +1,233 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>2N Messenger</title>
-
 <style>
-:root {
-  --primary: #20c997;
-  --bg: #101815;
-  --panel: #1c2722;
-  --text: #ffffff;
-  --muted: #aab8b0;
-}
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
-}
-
-button, input {
-  border: 0;
-  border-radius: 12px;
-  padding: 14px;
-  font-size: 15px;
-}
-
-button {
-  background: var(--primary);
-  color: white;
-  cursor: pointer;
-}
-
-input {
-  width: 100%;
-  background: #29362f;
-  color: white;
-  margin: 7px 0;
-  outline: none;
-}
-
-.app {
-  max-width: 500px;
-  margin: auto;
-  min-height: 100vh;
-  background: var(--bg);
-}
-
-header {
-  background: var(--panel);
-  padding: 19px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-header h2 {
-  margin: 0;
-  color: var(--primary);
-  letter-spacing: 2px;
-}
-
-.screen { padding: 18px; }
-
-.hidden { display: none !important; }
-
-.card {
-  background: var(--panel);
-  padding: 16px;
-  border-radius: 15px;
-  margin: 12px 0;
-}
-
-.full { width: 100%; margin-top: 10px; }
-
-.secondary {
-  background: #29362f;
-}
-
-.tabs {
-  position: fixed;
-  bottom: 0;
-  width: 100%;
-  max-width: 500px;
-  display: flex;
-  background: var(--panel);
-}
-
-.tabs button {
-  flex: 1;
-  border-radius: 0;
-  background: transparent;
-  padding: 18px 5px;
-}
-
-.tabs button.active { color: var(--primary); }
-
-.user {
-  padding: 15px;
-  background: var(--panel);
-  border-radius: 12px;
-  margin: 9px 0;
-  cursor: pointer;
-}
-
-.small { color: var(--muted); font-size: 12px; }
-
-.chatbox {
-  height: 58vh;
-  overflow-y: auto;
-  padding: 10px 0;
-}
-
-.message {
-  padding: 11px 14px;
-  background: #293c32;
-  border-radius: 14px;
-  margin: 8px 0;
-  width: fit-content;
-  max-width: 80%;
-}
-
-.mine {
-  background: var(--primary);
-  margin-left: auto;
-}
-
-.row {
-  display: flex;
-  gap: 7px;
-}
-
-.row input { flex: 1; }
-
-#auth {
-  padding-top: 75px;
-}
-
-#auth h1 {
-  font-size: 55px;
-  color: var(--primary);
-  text-align: center;
-}
-
-#auth p { text-align: center; }
-
-label { display: block; margin-top: 12px; }
-
+*{box-sizing:border-box}
+body{margin:0;background:#101713;color:#f1f5f2;font-family:Arial}
+header{padding:18px;background:#17251d;font-size:24px;font-weight:bold;color:#55df91}
+main{max-width:600px;margin:auto;padding:18px}
+input,button{width:100%;padding:13px;margin:7px 0;border:0;border-radius:9px;font-size:15px}
+input{background:#25332b;color:white}
+button{background:#38c879;color:#092013;font-weight:bold}
+.secondary{background:#29382f;color:white}
+.hidden{display:none}
+.card{background:#1c2921;padding:14px;border-radius:12px;margin:10px 0}
+#messages{height:48vh;overflow:auto;background:#17231b;padding:10px;border-radius:10px}
+.msg{background:#294334;padding:10px;border-radius:10px;margin:8px 0;max-width:85%;overflow-wrap:anywhere}
+.mine{margin-left:auto;background:#176b43}
+small{color:#a8b8ad}
 </style>
 </head>
-
 <body>
+<header>2N Messenger</header>
+<main>
+<section id="auth">
+<h2>Welcome to 2N</h2>
+<input id="email" type="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+<input id="username" placeholder="Username (for new accounts)">
+<button onclick="signup()">Create account</button>
+<button class="secondary" onclick="login()">Login</button>
+<p id="status"></p>
+</section>
 
-<div class="app">
-
-<header>
-  <h2>2N</h2>
-  <button id="logoutBtn" class="hidden" onclick="logout()">Logout</button>
-</header>
-
-<!-- LOGIN -->
-<div id="auth" class="screen">
-
-<h1>2N</h1>
-<p>Connect. Chat. Together.</p>
-
-<div class="card">
-
-<h3 id="authTitle">Welcome Back</h3>
-
-<input id="username" placeholder="Username" autocomplete="username">
-
-<input id="password" type="password"
-placeholder="Password" autocomplete="current-password">
-
-<input id="displayName" class="hidden"
-placeholder="Your display name">
-
-<label>
-<input type="checkbox" id="remember" checked
-style="width:auto">
-Remember me
-</label>
-
-<button class="full" onclick="submitAuth()">Login</button>
-
-<button class="full secondary" onclick="toggleAuth()">
-Create an account
-</button>
-
-<p id="authStatus" class="small"></p>
-
-</div>
+<section id="app" class="hidden">
+<div id="tabs">
+<button onclick="showChats()">Chats</button>
+<button class="secondary" onclick="showAccount()">My account</button>
 </div>
 
-<!-- MAIN APP -->
-<div id="main" class="hidden">
-
-<!-- CHATS -->
-<div id="chats" class="screen">
-
-<h3>Messages</h3>
-
-<input id="search" placeholder="Search username..."
-oninput="searchUsers()">
-
+<div id="chatPage">
+<h3>Find users</h3>
+<input id="searchName" placeholder="Search exact username">
+<button onclick="searchUser()">Search</button>
 <div id="searchResults"></div>
-
 <h3>Your conversations</h3>
-
-<div id="chatList">
-<p class="small">Your conversations will appear here.</p>
+<div id="chatList"></div>
 </div>
 
-</div>
-
-<!-- ACCOUNT -->
-<div id="account" class="screen hidden">
-
-<h3>Own Account</h3>
-
-<div class="card">
-<h2 id="profileName">User</h2>
-<p id="profileUsername" class="small"></p>
-<p id="profileId" class="small"></p>
-</div>
-
-<button class="full secondary" onclick="showAdminLogin()">
-Admin Panel
-</button>
-
-<button class="full secondary" onclick="logout()">
-Logout
-</button>
-
-</div>
-
-<!-- CHAT -->
-<div id="conversation" class="screen hidden">
-
-<button class="secondary" onclick="backToChats()">← Back</button>
-
-<h3 id="chatTitle">Conversation</h3>
-
-<div id="messages" class="chatbox"></div>
-
-<div class="row">
-<input id="messageInput" placeholder="Write a message...">
+<div id="messagePage" class="hidden">
+<button class="secondary" onclick="showChats()">← Back</button>
+<h3 id="chatTitle">Chat</h3>
+<div id="messages"></div>
+<input id="messageInput" placeholder="Write a message">
 <button onclick="sendMessage()">Send</button>
 </div>
 
+<div id="accountPage" class="hidden">
+<h2>My account</h2>
+<div class="card" id="profile"></div>
+<button class="secondary" onclick="logout()">Logout</button>
 </div>
+</section>
+</main>
 
-<!-- ADMIN LOGIN -->
-<div id="adminLogin" class="screen hidden">
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,
+onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import {getFirestore,doc,setDoc,getDoc,collection,query,where,
+getDocs,addDoc,onSnapshot,orderBy,serverTimestamp} from
+"https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
-<h3>Administrator Login</h3>
+// Replace this object with your Firebase project's config.
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_STORAGE_BUCKET",
+  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
 
-<input id="adminUsername" placeholder="Admin username">
-<input id="adminPassword" type="password"
-placeholder="Admin password">
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
-<button class="full" onclick="adminLogin()">Login as Admin</button>
+let currentUser=null, currentChat=null;
+let stopMessages=null, stopChats=null;
 
-<button class="full secondary" onclick="closeAdmin()">Back</button>
+const $ = id => document.getElementById(id);
+function status(message){$("status").textContent=message;}
 
-<p id="adminStatus"></p>
+window.signup=async()=>{
+ try{
+  const email=$("email").value.trim();
+  const password=$("password").value;
+  const username=$("username").value.trim();
+  if(!/^[a-zA-Z0-9_]{3,20}$/.test(username))
+   throw Error("Username must be 3–20 letters, numbers or underscores.");
 
-</div>
+  const existing=await getDocs(query(collection(db,"users"),
+    where("usernameLower","==",username.toLowerCase())));
+  if(!existing.empty) throw Error("Username already taken.");
 
-<!-- ADMIN PANEL -->
-<div id="admin" class="screen hidden">
-
-<h2>Admin Dashboard</h2>
-
-<div class="card">
-<h3>Statistics</h3>
-<p id="totalUsers">Total users: --</p>
-<p id="activeUsers">Active users: --</p>
-<p id="totalMessages">Messages: --</p>
-</div>
-
-<div class="card">
-<h3>Registered Users</h3>
-<div id="adminUsers"></div>
-</div>
-
-<div class="card">
-<h3>App Customization</h3>
-
-<label>Primary colour</label>
-<input type="color" id="primaryColor" value="#20c997">
-
-<label>Background colour</label>
-<input type="color" id="backgroundColor" value="#101815">
-
-<label>App name</label>
-<input id="appName" value="2N">
-
-<button class="full" onclick="previewTheme()">Preview Theme</button>
-
-</div>
-
-<button class="full secondary" onclick="closeAdmin()">Back to Account</button>
-
-</div>
-
-</div>
-
-<!-- BOTTOM NAVIGATION -->
-<div id="tabs" class="tabs hidden">
-
-<button id="chatsTab" class="active"
-onclick="switchTab('chats')">💬 Chats</button>
-
-<button id="accountTab"
-onclick="switchTab('account')">👤 Own Account</button>
-
-</div>
-
-</div>
-
-<script>
-
-// 2N FRONTEND
-// Backend authentication and database endpoints
-// will be connected in the next implementation stage.
-
-let currentUser = null;
-let activeUser = null;
-let signupMode = false;
-let sessionToken = null;
-
-function toggleAuth() {
-  signupMode = !signupMode;
-
-  document.getElementById("authTitle").textContent =
-    signupMode ? "Create Account" : "Welcome Back";
-
-  document.getElementById("displayName")
-    .classList.toggle("hidden", !signupMode);
-
-  document.querySelector("#auth .full").textContent =
-    signupMode ? "Create Account" : "Login";
-}
-
-function showMain() {
-  document.getElementById("auth").classList.add("hidden");
-  document.getElementById("main").classList.remove("hidden");
-  document.getElementById("tabs").classList.remove("hidden");
-  document.getElementById("logoutBtn").classList.remove("hidden");
-
-  document.getElementById("profileName").textContent =
-    currentUser.name;
-
-  document.getElementById("profileUsername").textContent =
-    "@" + currentUser.username;
-
-  document.getElementById("profileId").textContent =
-    "ID: " + currentUser.id;
-
-  switchTab("chats");
-}
-
-async function submitAuth() {
-
-  const username =
-    document.getElementById("username").value.trim();
-
-  const password =
-    document.getElementById("password").value;
-
-  const name =
-    document.getElementById("displayName").value.trim();
-
-  if (!username || !password) {
-    alert("Enter username and password");
-    return;
-  }
-
-  if (signupMode && !name) {
-    alert("Enter your display name");
-    return;
-  }
-
-  // Connect to secure backend here.
-  // Never store passwords directly in Firestore.
-
-  document.getElementById("authStatus").textContent =
-    "Backend setup required before login can be enabled.";
-}
-
-function logout() {
-  currentUser = null;
-  sessionToken = null;
-  localStorage.removeItem("2n-session");
-  location.reload();
-}
-
-function switchTab(tab) {
-
-  ["chats", "account", "conversation",
-   "admin", "adminLogin"].forEach(id => {
-    document.getElementById(id).classList.add("hidden");
+  const result=await createUserWithEmailAndPassword(auth,email,password);
+  await setDoc(doc(db,"users",result.user.uid),{
+   username,usernameLower:username.toLowerCase(),
+   email,createdAt:serverTimestamp()
   });
+ }catch(e){status(e.message);}
+};
 
-  document.getElementById(tab).classList.remove("hidden");
+window.login=async()=>{
+ try{
+  await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
+ }catch(e){status(e.message);}
+};
 
-  document.getElementById("chatsTab")
-    .classList.toggle("active", tab === "chats");
+window.logout=()=>signOut(auth);
 
-  document.getElementById("accountTab")
-    .classList.toggle("active", tab === "account");
+onAuthStateChanged(auth,async user=>{
+ currentUser=user;
+ if(user){
+  $("auth").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  const profile=await getDoc(doc(db,"users",user.uid));
+  $("profile").textContent=profile.exists()
+   ? profile.data().username+" • "+user.email : user.email;
+  loadChats();
+ }else{
+  if(stopChats)stopChats();
+  if(stopMessages)stopMessages();
+  $("app").classList.add("hidden");
+  $("auth").classList.remove("hidden");
+ }
+});
+
+window.showChats=()=>{
+ $("chatPage").classList.remove("hidden");
+ $("messagePage").classList.add("hidden");
+ $("accountPage").classList.add("hidden");
+};
+window.showAccount=()=>{
+ $("chatPage").classList.add("hidden");
+ $("messagePage").classList.add("hidden");
+ $("accountPage").classList.remove("hidden");
+};
+
+window.searchUser=async()=>{
+ try{
+  const name=$("searchName").value.trim().toLowerCase();
+  if(!name)throw Error("Enter a username.");
+  const result=await getDocs(query(collection(db,"users"),
+   where("usernameLower","==",name)));
+  $("searchResults").innerHTML="";
+  if(result.empty){$("searchResults").textContent="User not found.";return;}
+  result.forEach(item=>{
+   if(item.id===currentUser.uid)return;
+   const button=document.createElement("button");
+   button.textContent="@"+item.data().username+" — Message";
+   button.onclick=()=>openChat(item.id,item.data().username);
+   $("searchResults").append(button);
+  });
+ }catch(e){$("searchResults").textContent=e.message;}
+};
+
+function chatId(a,b){return [a,b].sort().join("_");}
+
+async function openChat(otherId,username){
+ try{
+  const id=chatId(currentUser.uid,otherId);
+  const chatRef=doc(db,"conversations",id);
+  const existing=await getDoc(chatRef);
+  if(!existing.exists()){
+   await setDoc(chatRef,{participants:[currentUser.uid,otherId],
+    createdAt:serverTimestamp()});
+  }
+  currentChat=id;
+  $("chatTitle").textContent="@"+username;
+  $("chatPage").classList.add("hidden");
+  $("accountPage").classList.add("hidden");
+  $("messagePage").classList.remove("hidden");
+  if(stopMessages)stopMessages();
+  stopMessages=onSnapshot(query(collection(db,"conversations",id,"messages"),
+   orderBy("createdAt")),snapshot=>{
+    $("messages").innerHTML="";
+    snapshot.forEach(item=>{
+     const data=item.data();
+     const div=document.createElement("div");
+     div.className="msg"+(data.senderId===currentUser.uid?" mine":"");
+     div.textContent=data.text;
+     $("messages").append(div);
+    });
+    $("messages").scrollTop=$("messages").scrollHeight;
+   },e=>alert(e.message));
+ }catch(e){alert(e.message);}
 }
 
-function searchUsers() {
-  // Will call the secure username search endpoint.
+window.sendMessage=async()=>{
+ try{
+  const text=$("messageInput").value.trim();
+  if(!text||!currentChat)return;
+  $("messageInput").value="";
+  await addDoc(collection(db,"conversations",currentChat,"messages"),{
+   text,senderId:currentUser.uid,createdAt:serverTimestamp()
+  });
+ }catch(e){alert(e.message);}
+};
+
+function loadChats(){
+ if(stopChats)stopChats();
+ stopChats=onSnapshot(query(collection(db,"conversations"),
+  where("participants","array-contains",currentUser.uid)),async snapshot=>{
+   $("chatList").innerHTML="";
+   for(const item of snapshot.docs){
+    const otherId=item.data().participants.find(id=>id!==currentUser.uid);
+    if(!otherId)continue;
+    const user=await getDoc(doc(db,"users",otherId));
+    if(!user.exists())continue;
+    const button=document.createElement("button");
+    button.className="secondary";
+    button.textContent="@"+user.data().username;
+    button.onclick=()=>openChat(otherId,user.data().username);
+    $("chatList").append(button);
+   }
+  },e=>console.error(e));
 }
-
-function openChat(user) {
-  activeUser = user;
-
-  document.getElementById("chats").classList.add("hidden");
-  document.getElementById("conversation").classList.remove("hidden");
-
-  document.getElementById("chatTitle").textContent =
-    "@" + user.username;
-}
-
-function backToChats() {
-  document.getElementById("conversation").classList.add("hidden");
-  document.getElementById("chats").classList.remove("hidden");
-}
-
-function sendMessage() {
-  // Encrypted message sending will be connected
-  // to the secure backend.
-}
-
-function showAdminLogin() {
-  document.getElementById("account").classList.add("hidden");
-  document.getElementById("adminLogin").classList.remove("hidden");
-}
-
-function adminLogin() {
-  document.getElementById("adminStatus").textContent =
-    "Secure administrator verification needs backend setup.";
-}
-
-function closeAdmin() {
-  ["admin", "adminLogin"].forEach(id =>
-    document.getElementById(id).classList.add("hidden")
-  );
-
-  document.getElementById("account").classList.remove("hidden");
-}
-
-function previewTheme() {
-  document.documentElement.style.setProperty(
-    "--primary",
-    document.getElementById("primaryColor").value
-  );
-
-  document.documentElement.style.setProperty(
-    "--bg",
-    document.getElementById("backgroundColor").value
-  );
-}
-
 </script>
-
 </body>
-  </html>
-  
+</html>
