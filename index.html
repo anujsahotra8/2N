@@ -1,103 +1,378 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#080b12">
 <title>2N Messenger</title>
+
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
 *{box-sizing:border-box}
-body{margin:0;background:#080b12;color:#f4f6fb;font-family:'DM Sans',sans-serif}
-.app{max-width:480px;margin:auto;min-height:100vh;padding-bottom:90px}
-header{padding:22px;display:flex;justify-content:space-between;align-items:center}
-.brand{font:700 29px 'Space Grotesk';letter-spacing:-2px}
-.brand span{color:#70f0bd}
-.screen{padding:0 20px}
-.hidden{display:none!important}
+body{
+ margin:0;background:#080b12;color:#f4f6fb;
+ font-family:'DM Sans',sans-serif;
+}
 button,input{font:inherit}
 button{cursor:pointer}
-input{background:#171e2b;border:1px solid #ffffff10;border-radius:14px;padding:14px;color:white;width:100%;outline:none;margin:7px 0}
-.btn{background:#70f0bd;color:#081710;border:0;border-radius:14px;padding:14px;width:100%;font-weight:bold;margin:7px 0}
-.secondary{background:#171e2b;color:white}
-.card{background:#111722;border:1px solid #ffffff0c;border-radius:22px;padding:18px;margin:12px 0}
-.welcome h1{font:700 27px 'Space Grotesk';margin:5px 0}
-.muted{color:#8996a9;font-size:14px}
-.searchbox{background:#111722;border-radius:15px;padding:0 12px;margin:18px 0}
-.searchbox input{background:none;border:0}
-.chatitem{display:flex;align-items:center;gap:13px;padding:13px 5px;border-bottom:1px solid #ffffff0b;cursor:pointer}
-.avatar{width:53px;height:53px;border-radius:18px;background:linear-gradient(135deg,#67dfb2,#5378dc);display:grid;place-items:center;font-size:21px;font-weight:bold;flex-shrink:0}
+.hidden{display:none!important}
+
+.app{
+ max-width:480px;margin:auto;min-height:100vh;
+ padding-bottom:100px;
+ background:
+ radial-gradient(circle at 100% 0%,#142131 0%,transparent 35%),
+ #080b12;
+}
+header{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:22px 22px 15px;
+}
+.brand{
+ font:700 30px 'Space Grotesk';letter-spacing:-2px;
+}
+.brand span{color:#70f0bd}
+.iconbtn{
+ width:42px;height:42px;border-radius:15px;
+ background:#151d29;border:1px solid #ffffff10;color:white;
+}
+.screen{padding:0 20px}
+.welcome h1{
+ font:700 27px 'Space Grotesk';margin:8px 0 5px;
+ letter-spacing:-1px;
+}
+.muted{color:#8592a5;font-size:13px}
+.card{
+ background:#111722;border:1px solid #ffffff09;
+ border-radius:23px;padding:17px;margin:12px 0;
+}
+input{
+ background:#171e2b;border:1px solid #ffffff0a;
+ border-radius:15px;padding:14px;color:white;
+ width:100%;outline:none;margin:6px 0;
+}
+input:focus{border-color:#70f0bd66}
+.btn{
+ background:#70f0bd;color:#081710;border:0;
+ border-radius:15px;padding:14px;width:100%;
+ font-weight:700;margin:6px 0;
+}
+.secondary{background:#1a2330;color:white}
+.searchbox{
+ display:flex;gap:8px;align-items:center;
+ background:#111722;border-radius:16px;
+ padding:5px 10px;margin:19px 0;
+}
+.searchbox input{background:transparent;border:0;margin:0}
+.searchbox button{
+ border:0;background:#70f0bd;color:#071710;
+ padding:11px 14px;border-radius:12px;font-weight:bold;
+}
+
+/* STORIES */
+.sectionTitle{
+ display:flex;justify-content:space-between;
+ align-items:center;margin:22px 0 13px;
+ font-weight:700;
+}
+.stories{
+ display:flex;gap:16px;overflow:auto;padding-bottom:8px;
+ scrollbar-width:none;
+}
+.stories::-webkit-scrollbar{display:none}
+.story{
+ min-width:66px;text-align:center;
+}
+.storyRing{
+ width:62px;height:62px;border-radius:22px;
+ padding:3px;background:linear-gradient(135deg,#70f0bd,#647cff);
+ margin:auto;position:relative;
+}
+.storyInner{
+ width:100%;height:100%;border-radius:19px;
+ background:#18212d;display:grid;place-items:center;
+ font-size:23px;
+}
+.storyName{
+ font-size:11px;color:#a6b1c2;margin-top:7px;
+}
+.addStory{
+ background:#151e2b;border:1px dashed #70f0bd66;
+}
+
+/* CHAT LIST */
+.chatitem{
+ display:flex;align-items:center;gap:13px;
+ padding:13px 5px;border-bottom:1px solid #ffffff08;
+ cursor:pointer;
+}
+.chatitem:last-child{border-bottom:0}
+.avatar{
+ width:53px;height:53px;border-radius:19px;
+ display:grid;place-items:center;font-weight:700;font-size:20px;
+ flex-shrink:0;
+ background:linear-gradient(135deg,#70f0bd,#5378dc);
+ color:#071710;
+}
+.avatar.a2{background:linear-gradient(135deg,#ffa98b,#e66d9c);color:#29100d}
+.avatar.a3{background:linear-gradient(135deg,#a6a4ff,#6a7fe9);color:#111}
+.avatar.a4{background:linear-gradient(135deg,#ffe18a,#ff9c59);color:#291b00}
 .info{flex:1;min-width:0}
-.name{font-weight:600}
-.preview{color:#8996a9;font-size:13px;margin-top:5px}
-.nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 28px));background:#131923ee;border:1px solid #ffffff12;border-radius:24px;display:flex;padding:8px;z-index:5}
-.nav button{flex:1;background:none;border:0;color:#8793a5;padding:10px;font-size:12px}
-.nav button.active{color:#70f0bd;background:#23342e;border-radius:17px}
-.chatScreen{position:fixed;inset:0;max-width:480px;margin:auto;background:#0b1018;z-index:10;display:flex;flex-direction:column}
-.chatHeader{padding:14px;background:#111722;display:flex;align-items:center;gap:12px}
-.chatContent{flex:1;overflow:auto;padding:16px}
-.bubble{padding:12px 15px;border-radius:18px;margin:9px 0;max-width:80%;overflow-wrap:anywhere}
-.received{background:#1b2532}
-.sent{background:#1c6548;margin-left:auto}
-.composer{display:flex;padding:12px;gap:8px;background:#111722}
-.composer input{flex:1}
+.name{font-weight:600;font-size:15px}
+.preview{
+ color:#8996a9;font-size:13px;margin-top:5px;
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.time{font-size:11px;color:#8290a3}
+.onlineDot{
+ width:9px;height:9px;border-radius:50%;
+ background:#70f0bd;display:inline-block;
+ box-shadow:0 0 9px #70f0bd66;
+}
+.chatHeading{
+ display:flex;align-items:center;justify-content:space-between;
+ margin:23px 0 8px;
+}
+
+/* NAVIGATION */
+.nav{
+ position:fixed;bottom:15px;left:50%;transform:translateX(-50%);
+ width:min(440px,calc(100% - 28px));
+ background:#131923f5;border:1px solid #ffffff12;
+ border-radius:25px;display:flex;padding:8px;z-index:5;
+ backdrop-filter:blur(20px);
+}
+.nav button{
+ flex:1;background:none;border:0;color:#8793a5;
+ padding:11px 5px;font-size:12px;border-radius:17px;
+}
+.nav button.active{color:#70f0bd;background:#23342e}
+
+/* CHAT */
+.chatScreen{
+ position:fixed;inset:0;max-width:480px;margin:auto;
+ background:#0b1018;z-index:10;
+ display:flex;flex-direction:column;
+}
+.chatHeader{
+ padding:13px;background:#111722;
+ display:flex;align-items:center;gap:12px;
+ border-bottom:1px solid #ffffff08;
+}
+.chatHeader .avatar{width:43px;height:43px;border-radius:15px}
+.chatContent{
+ flex:1;overflow:auto;padding:17px;
+ background:
+ radial-gradient(circle at 0% 100%,#14251f33,transparent 35%),
+ #0b1018;
+}
+.bubble{
+ padding:12px 15px;border-radius:19px;
+ margin:9px 0;max-width:82%;overflow-wrap:anywhere;
+ font-size:14px;line-height:1.5;
+}
+.received{background:#1b2532;border-bottom-left-radius:6px}
+.sent{
+ background:linear-gradient(135deg,#237a55,#18583d);
+ margin-left:auto;border-bottom-right-radius:6px;
+}
+.composer{
+ display:flex;padding:12px;gap:8px;
+ background:#111722;align-items:center;
+}
+.composer input{flex:1;margin:0}
+.sendBtn{
+ width:48px;height:48px;border:0;border-radius:16px;
+ background:#70f0bd;color:#071710;font-size:20px;
+}
+.backBtn{
+ width:40px;height:40px;border-radius:14px;
+ border:0;background:#202a37;color:white;font-size:20px;
+}
+
+/* PROFILE */
+.profileHero{text-align:center;padding:25px 10px}
+.profileAvatar{
+ width:85px;height:85px;border-radius:28px;
+ margin:0 auto 13px;
+ display:grid;place-items:center;
+ background:linear-gradient(135deg,#70f0bd,#5378dc);
+ color:#071710;font-size:30px;font-weight:bold;
+}
+.profileRow{
+ display:flex;align-items:center;gap:13px;
+ padding:15px 5px;border-bottom:1px solid #ffffff08;
+}
+.profileRow:last-child{border:0}
+.profileIcon{
+ width:42px;height:42px;background:#1a2330;
+ border-radius:14px;display:grid;place-items:center;
+}
+.empty{
+ text-align:center;padding:30px 10px;color:#8592a5;
+}
 </style>
 </head>
+
 <body>
 <div class="app">
-<header><div class="brand">2<span>N</span></div></header>
+
+<header>
+ <div class="brand">2<span>N</span></div>
+ <button class="iconbtn" onclick="showScreen('profile')">◉</button>
+</header>
 
 <!-- AUTH -->
 <section id="auth" class="screen">
-<div class="welcome"><h1>Welcome to 2N.</h1><p class="muted">Connect differently.</p></div>
-<div class="card">
-<input id="email" type="email" placeholder="Email address">
-<input id="password" type="password" placeholder="Password">
-<input id="username" placeholder="Username (signup only)">
-<button class="btn" onclick="signup()">Create account</button>
-<button class="btn secondary" onclick="login()">Login</button>
-<p id="status" class="muted"></p>
-</div>
+ <div class="welcome">
+  <h1>Welcome to 2N.</h1>
+  <p class="muted">Your people. Your conversations.</p>
+ </div>
+
+ <div class="card">
+  <input id="email" type="email" placeholder="Email address">
+  <input id="password" type="password" placeholder="Password">
+  <input id="username" placeholder="Username (signup only)">
+  <button class="btn" onclick="signup()">Create account</button>
+  <button class="btn secondary" onclick="login()">Login</button>
+  <p id="status" class="muted"></p>
+ </div>
 </section>
 
 <!-- HOME -->
 <section id="home" class="screen hidden">
-<div class="welcome"><h1>Your conversations.</h1><p class="muted">Good connections, all in one place.</p></div>
-<div class="searchbox"><input id="searchInput" placeholder="Search username"><button class="btn" onclick="searchUsers()">Find people</button></div>
-<div id="results"></div>
-<div class="card"><h3>Messages</h3><div id="chatList"></div></div>
+
+ <div class="welcome">
+  <h1>Your world.</h1>
+  <p class="muted">Good connections, all in one place.</p>
+ </div>
+
+ <div class="searchbox">
+  <input id="searchInput" placeholder="Find someone by username">
+  <button onclick="searchUsers()">Find</button>
+ </div>
+
+ <div id="results"></div>
+
+ <!-- STORIES DESIGN -->
+ <div class="sectionTitle">
+  <span>Moments</span>
+  <span class="muted">Stories</span>
+ </div>
+
+ <div class="stories">
+  <div class="story">
+   <div class="storyRing addStory">
+    <div class="storyInner">＋</div>
+   </div>
+   <div class="storyName">Your story</div>
+  </div>
+
+  <div class="story">
+   <div class="storyRing"><div class="storyInner">E</div></div>
+   <div class="storyName">Emma</div>
+  </div>
+
+  <div class="story">
+   <div class="storyRing"><div class="storyInner">D</div></div>
+   <div class="storyName">David</div>
+  </div>
+
+  <div class="story">
+   <div class="storyRing"><div class="storyInner">R</div></div>
+   <div class="storyName">Ryan</div>
+  </div>
+
+  <div class="story">
+   <div class="storyRing"><div class="storyInner">S</div></div>
+   <div class="storyName">Sofia</div>
+  </div>
+ </div>
+
+ <div class="chatHeading">
+  <h3>Messages</h3>
+  <span class="muted">Recent</span>
+ </div>
+
+ <div class="card" id="chatList">
+  <div class="empty">Loading conversations...</div>
+ </div>
 </section>
 
 <!-- PROFILE -->
 <section id="profile" class="screen hidden">
-<div class="welcome"><h1>Your space.</h1></div>
-<div class="card" id="profileInfo"></div>
-<button class="btn secondary" onclick="logout()">Logout</button>
+
+ <div class="profileHero">
+  <div class="profileAvatar" id="profileAvatar">2N</div>
+  <h2 id="profileName">Your profile</h2>
+  <p class="muted" id="profileEmail"></p>
+ </div>
+
+ <div class="card">
+  <div class="profileRow">
+   <div class="profileIcon">👤</div>
+   <div class="info">
+    <div class="name">Account</div>
+    <div class="preview" id="profileUsername"></div>
+   </div>
+  </div>
+
+  <div class="profileRow">
+   <div class="profileIcon">💬</div>
+   <div class="info">
+    <div class="name">2N Messenger</div>
+    <div class="preview">Connect differently.</div>
+   </div>
+  </div>
+ </div>
+
+ <button class="btn secondary" onclick="logout()">Logout</button>
 </section>
 
+<!-- NAV -->
 <nav id="nav" class="nav hidden">
-<button class="active" onclick="showScreen('home',this)">◈ Chats</button>
-<button onclick="showScreen('profile',this)">◉ Profile</button>
+ <button class="active" onclick="showScreen('home',this)">◈ Chats</button>
+ <button onclick="showScreen('profile',this)">◉ Profile</button>
 </nav>
 
 <!-- CHAT -->
 <div id="chatScreen" class="chatScreen hidden">
-<div class="chatHeader">
-<button class="btn secondary" style="width:auto" onclick="closeChat()">←</button>
-<div class="avatar" id="chatAvatar">U</div>
-<div id="chatTitle" class="info name">Chat</div>
+
+ <div class="chatHeader">
+  <button class="backBtn" onclick="closeChat()">←</button>
+  <div class="avatar" id="chatAvatar">U</div>
+  <div class="info">
+   <div id="chatTitle" class="name">Chat</div>
+   <div class="preview"><span class="onlineDot"></span> 2N Messenger</div>
+  </div>
+ </div>
+
+ <div id="chatContent" class="chatContent"></div>
+
+ <div class="composer">
+  <input id="messageInput" placeholder="Message..."
+   onkeydown="if(event.key==='Enter')sendMessage()">
+  <button class="sendBtn" onclick="sendMessage()">➤</button>
+ </div>
 </div>
-<div id="chatContent" class="chatContent"></div>
-<div class="composer">
-<input id="messageInput" placeholder="Message..." onkeydown="if(event.key==='Enter')sendMessage()">
-<button class="btn" style="width:60px" onclick="sendMessage()">➤</button>
-</div>
+
 </div>
 
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-import {getFirestore,doc,setDoc,getDoc,collection,query,where,getDocs,addDoc,onSnapshot,orderBy,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+
+import {
+ getAuth,createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,onAuthStateChanged,signOut
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+import {
+ getFirestore,doc,setDoc,getDoc,collection,
+ query,where,getDocs,addDoc,onSnapshot,
+ orderBy,serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 const firebaseConfig={
  apiKey:"AIzaSyAh3YW1OiUQY2Odnsh9mftflCYhHJGqQn4",
@@ -111,120 +386,270 @@ const firebaseConfig={
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
-let me=null,activeChat=null,stopMessages=null,stopChats=null;
+
+let me=null;
+let activeChat=null;
+let stopMessages=null;
+let stopChats=null;
 
 const $=id=>document.getElementById(id);
+
 function status(t){$("status").textContent=t}
-function showScreen(id,btn){
+
+window.showScreen=(id,btn)=>{
  $("home").classList.add("hidden");
  $("profile").classList.add("hidden");
  $(id).classList.remove("hidden");
+
  if(btn){
- document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
- btn.classList.add("active");
+  document.querySelectorAll(".nav button")
+  .forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
  }
-}
+};
+
 window.signup=async()=>{
  try{
- let email=$("email").value.trim(),password=$("password").value,username=$("username").value.trim();
- if(!/^[a-zA-Z0-9_]{3,20}$/.test(username))throw Error("Username: 3–20 letters, numbers or underscores.");
- let result=await createUserWithEmailAndPassword(auth,email,password);
- await setDoc(doc(db,"users",result.user.uid),{username,usernameLower:username.toLowerCase(),email,createdAt:serverTimestamp()});
+  const email=$("email").value.trim();
+  const password=$("password").value;
+  const username=$("username").value.trim();
+
+  if(!/^[a-zA-Z0-9_]{3,20}$/.test(username))
+   throw Error("Username must be 3–20 letters, numbers or underscores.");
+
+  const result=await createUserWithEmailAndPassword(auth,email,password);
+
+  await setDoc(doc(db,"users",result.user.uid),{
+   username,
+   usernameLower:username.toLowerCase(),
+   email,
+   createdAt:serverTimestamp()
+  });
+
  }catch(e){status(e.message)}
 };
+
 window.login=async()=>{
- try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}
- catch(e){status(e.message)}
+ try{
+  await signInWithEmailAndPassword(
+   auth,$("email").value.trim(),$("password").value
+  );
+ }catch(e){status(e.message)}
 };
-window.logout=()=>signOut(auth);
+
+window.logout=async()=>{
+ if(stopChats)stopChats();
+ if(stopMessages)stopMessages();
+ await signOut(auth);
+};
 
 onAuthStateChanged(auth,async user=>{
  me=user;
+
  if(user){
- $("auth").classList.add("hidden");
- $("nav").classList.remove("hidden");
- showScreen("home");
- let p=await getDoc(doc(db,"users",user.uid));
- $("profileInfo").textContent=p.exists()?"@"+p.data().username+" • "+user.email:user.email;
- loadChats();
+  $("auth").classList.add("hidden");
+  $("nav").classList.remove("hidden");
+  showScreen("home");
+
+  try{
+   const p=await getDoc(doc(db,"users",user.uid));
+
+   if(p.exists()){
+    const data=p.data();
+    const username=data.username||"User";
+
+    $("profileName").textContent=username;
+    $("profileUsername").textContent="@"+username;
+    $("profileEmail").textContent=user.email||"";
+    $("profileAvatar").textContent=username[0].toUpperCase();
+   }
+
+   loadChats();
+
+  }catch(e){
+   console.error(e);
+  }
+
  }else{
- if(stopChats)stopChats();
- if(stopMessages)stopMessages();
- $("auth").classList.remove("hidden");
- $("home").classList.add("hidden");
- $("profile").classList.add("hidden");
- $("nav").classList.add("hidden");
- $("chatScreen").classList.add("hidden");
+  if(stopChats)stopChats();
+  if(stopMessages)stopMessages();
+
+  $("auth").classList.remove("hidden");
+  $("home").classList.add("hidden");
+  $("profile").classList.add("hidden");
+  $("nav").classList.add("hidden");
+  $("chatScreen").classList.add("hidden");
  }
 });
 
-window.showScreen=showScreen;
 window.searchUsers=async()=>{
  try{
- let name=$("searchInput").value.trim().toLowerCase();
- if(!name)throw Error("Enter a username");
- let results=await getDocs(query(collection(db,"users"),where("usernameLower","==",name)));
- $("results").innerHTML="";
- if(results.empty){$("results").textContent="User not found";return}
- results.forEach(u=>{
- if(u.id===me.uid)return;
- let b=document.createElement("button");
- b.className="btn secondary";
- b.textContent="@"+u.data().username+" — Message";
- b.onclick=()=>openChat(u.id,u.data().username);
- $("results").append(b);
- });
- }catch(e){$("results").textContent=e.message}
+  const name=$("searchInput").value.trim().toLowerCase();
+
+  if(!name)throw Error("Enter a username.");
+
+  const result=await getDocs(
+   query(collection(db,"users"),
+   where("usernameLower","==",name))
+  );
+
+  $("results").innerHTML="";
+
+  if(result.empty){
+   $("results").textContent="No user found.";
+   return;
+  }
+
+  result.forEach(u=>{
+   if(u.id===me.uid)return;
+
+   const b=document.createElement("button");
+   b.className="btn secondary";
+   b.textContent="@"+u.data().username+"  ·  Message";
+   b.onclick=()=>openChat(u.id,u.data().username);
+
+   $("results").append(b);
+  });
+
+ }catch(e){
+  $("results").textContent=e.message;
+ }
 };
-function makeChatId(a,b){return[a,b].sort().join("_")}
+
+function makeChatId(a,b){
+ return [a,b].sort().join("_");
+}
+
 async function openChat(uid,name){
  try{
- let id=makeChatId(me.uid,uid),ref=doc(db,"conversations",id);
- let old=await getDoc(ref);
- if(!old.exists())await setDoc(ref,{participants:[me.uid,uid],createdAt:serverTimestamp()});
- activeChat=id;
- $("chatTitle").textContent="@"+name;
- $("chatAvatar").textContent=name[0].toUpperCase();
- $("chatScreen").classList.remove("hidden");
- if(stopMessages)stopMessages();
- stopMessages=onSnapshot(query(collection(db,"conversations",id,"messages"),orderBy("createdAt")),s=>{
- $("chatContent").innerHTML="";
- s.forEach(m=>{
- let d=m.data(),b=document.createElement("div");
- b.className="bubble "+(d.senderId===me.uid?"sent":"received");
- b.textContent=d.text;
- $("chatContent").append(b);
- });
- $("chatContent").scrollTop=$("chatContent").scrollHeight;
- },e=>alert(e.message));
- }catch(e){alert(e.message)}
+  const id=makeChatId(me.uid,uid);
+  const ref=doc(db,"conversations",id);
+  const old=await getDoc(ref);
+
+  if(!old.exists()){
+   await setDoc(ref,{
+    participants:[me.uid,uid],
+    createdAt:serverTimestamp()
+   });
+  }
+
+  activeChat=id;
+
+  $("chatTitle").textContent="@"+name;
+  $("chatAvatar").textContent=name[0].toUpperCase();
+  $("chatContent").innerHTML="";
+  $("chatScreen").classList.remove("hidden");
+
+  if(stopMessages)stopMessages();
+
+  stopMessages=onSnapshot(
+   query(
+    collection(db,"conversations",id,"messages"),
+    orderBy("createdAt")
+   ),
+   snapshot=>{
+    $("chatContent").innerHTML="";
+
+    snapshot.forEach(m=>{
+     const d=m.data();
+     const b=document.createElement("div");
+
+     b.className="bubble "+
+      (d.senderId===me.uid?"sent":"received");
+
+     b.textContent=d.text;
+     $("chatContent").append(b);
+    });
+
+    $("chatContent").scrollTop=$("chatContent").scrollHeight;
+
+   },
+   e=>alert("Message loading error: "+e.message)
+  );
+
+ }catch(e){
+  alert(e.message);
+ }
 }
-window.closeChat=()=>{$("chatScreen").classList.add("hidden");if(stopMessages)stopMessages()};
+
+window.closeChat=()=>{
+ $("chatScreen").classList.add("hidden");
+ if(stopMessages)stopMessages();
+ stopMessages=null;
+ activeChat=null;
+};
+
 window.sendMessage=async()=>{
  try{
- let text=$("messageInput").value.trim();
- if(!text||!activeChat)return;
- $("messageInput").value="";
- await addDoc(collection(db,"conversations",activeChat,"messages"),{text,senderId:me.uid,createdAt:serverTimestamp()});
- }catch(e){alert(e.message)}
+  const text=$("messageInput").value.trim();
+
+  if(!text||!activeChat||!me)return;
+
+  const input=$("messageInput");
+  input.value="";
+
+  await addDoc(
+   collection(db,"conversations",activeChat,"messages"),
+   {
+    text,
+    senderId:me.uid,
+    createdAt:serverTimestamp()
+   }
+  );
+
+ }catch(e){
+  alert("Couldn't send message: "+e.message);
+ }
 };
+
 function loadChats(){
  if(stopChats)stopChats();
- stopChats=onSnapshot(query(collection(db,"conversations"),where("participants","array-contains",me.uid)),async s=>{
- $("chatList").innerHTML="";
- for(let c of s.docs){
- let other=c.data().participants.find(x=>x!==me.uid);
- if(!other)continue;
- let p=await getDoc(doc(db,"users",other));
- if(!p.exists())continue;
- let row=document.createElement("div");row.className="chatitem";
- row.innerHTML='<div class="avatar">2N</div><div class="info"><div class="name"></div><div class="preview">Open conversation</div></div>';
- row.querySelector(".name").textContent=p.data().username;
- row.onclick=()=>openChat(other,p.data().username);
- $("chatList").append(row);
- }
- },e=>console.error(e));
+
+ stopChats=onSnapshot(
+  query(
+   collection(db,"conversations"),
+   where("participants","array-contains",me.uid)
+  ),
+  async snapshot=>{
+   $("chatList").innerHTML="";
+
+   if(snapshot.empty){
+    $("chatList").innerHTML=
+     '<div class="empty">No conversations yet.<br>Find someone to start chatting.</div>';
+    return;
+   }
+
+   for(const c of snapshot.docs){
+    const other=c.data().participants.find(x=>x!==me.uid);
+    if(!other)continue;
+
+    const p=await getDoc(doc(db,"users",other));
+    if(!p.exists())continue;
+
+    const username=p.data().username||"User";
+
+    const row=document.createElement("div");
+    row.className="chatitem";
+
+    row.innerHTML=`
+     <div class="avatar">${username[0].toUpperCase()}</div>
+     <div class="info">
+      <div class="name"></div>
+      <div class="preview">Open conversation</div>
+     </div>
+     <div class="time">›</div>
+    `;
+
+    row.querySelector(".name").textContent=username;
+    row.onclick=()=>openChat(other,username);
+
+    $("chatList").append(row);
+   }
+  },
+  e=>console.error("Chat list error:",e)
+ );
 }
+
 </script>
 </body>
 </html>
