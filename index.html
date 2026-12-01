@@ -1,174 +1,492 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2N</title>
+<meta name="theme-color" content="#080b12">
+<title>2N — Connect differently</title>
+
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root{
+ --bg:#080b12;
+ --surface:#111722;
+ --surface2:#171e2b;
+ --border:rgba(255,255,255,.07);
+ --text:#f4f6fb;
+ --muted:#8a96aa;
+ --green:#70f0bd;
+ --blue:#8caaff;
+ --purple:#bd94ff;
+}
+
 *{box-sizing:border-box}
 body{
- margin:0;background:#101418;color:#e8eaed;
- font-family:Arial,sans-serif
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:'DM Sans',sans-serif;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+body:before{
+ content:"";
+ position:fixed;
+ width:340px;height:340px;
+ top:-130px;right:-100px;
+ background:#243d79;
+ filter:blur(120px);
+ opacity:.25;
+ pointer-events:none;
+}
+body:after{
+ content:"";
+ position:fixed;
+ width:300px;height:300px;
+ bottom:-120px;left:-120px;
+ background:#087d60;
+ filter:blur(120px);
+ opacity:.2;
+ pointer-events:none;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{
+ max-width:480px;
+ margin:auto;
+ min-height:100vh;
+ position:relative;
+ padding-bottom:105px;
 }
 header{
- height:65px;padding:0 18px;display:flex;
- align-items:center;justify-content:space-between;
- background:#171c21;border-bottom:1px solid #252c32
+ padding:25px 22px 18px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
 }
-.logo{font-size:26px;font-weight:bold;color:#62d99b}
-.icon{font-size:22px;background:none;color:#ddd;border:0}
-main{max-width:650px;margin:auto}
-.page{padding:16px}
-.search{
- background:#20262d;border-radius:14px;
- padding:13px;margin:12px 0 20px
+.brand{
+ font-family:'Space Grotesk';
+ font-size:29px;
+ font-weight:700;
+ letter-spacing:-2px;
 }
-.search input{
- background:none;border:0;color:white;
- outline:none;width:90%;font-size:16px
+.brand span{color:var(--green)}
+.header-actions{display:flex;gap:10px}
+.icon-btn{
+ width:43px;height:43px;
+ border-radius:15px;
+ background:var(--surface2);
+ border:1px solid var(--border);
+ color:white;font-size:19px;
+ display:grid;place-items:center;
 }
-.section{font-size:13px;color:#89949e;margin:18px 5px}
-.chat{
- display:flex;align-items:center;padding:13px 5px;
- border-bottom:1px solid #222a30;gap:13px
+.screen{padding:0 20px}
+.hidden{display:none!important}
+
+.welcome{
+ margin:12px 0 22px;
 }
+.welcome h1{
+ font-family:'Space Grotesk';
+ font-size:29px;
+ letter-spacing:-1.2px;
+ margin:0;
+}
+.welcome p{color:var(--muted);margin:7px 0 0;font-size:14px}
+
+.searchbox{
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:17px;
+ display:flex;
+ align-items:center;
+ padding:0 15px;
+ height:53px;
+ gap:10px;
+ margin-bottom:22px;
+}
+.searchbox input{
+ background:none;border:0;outline:0;
+ color:white;width:100%;
+ font-size:14px;
+}
+.searchbox input::placeholder{color:#778397}
+
+.section-head{
+ display:flex;justify-content:space-between;
+ align-items:center;margin:23px 0 15px;
+}
+.section-head h3{
+ margin:0;font-size:13px;
+ letter-spacing:1.5px;text-transform:uppercase;
+ color:#b2bdce;
+}
+.section-head span{font-size:12px;color:var(--green)}
+
+.stories{
+ display:flex;gap:16px;overflow:auto;
+ padding:2px 0 12px;
+ scrollbar-width:none;
+}
+.story{min-width:65px;text-align:center}
+.story-ring{
+ width:61px;height:61px;border-radius:50%;
+ padding:2px;
+ background:linear-gradient(135deg,var(--green),#667aff,#bd94ff);
+ margin:auto;
+}
+.story-inner{
+ width:100%;height:100%;border-radius:50%;
+ background:#1b2532;border:3px solid var(--bg);
+ display:grid;place-items:center;font-size:24px;
+}
+.story label{
+ display:block;font-size:11px;color:#9ba8ba;
+ margin-top:7px;
+}
+
+.chat-list{display:flex;flex-direction:column;gap:5px}
+.chat-item{
+ display:flex;align-items:center;gap:13px;
+ padding:12px 10px;
+ border-radius:20px;
+ transition:.2s;
+ cursor:pointer;
+}
+.chat-item:active{background:var(--surface2);transform:scale(.98)}
 .avatar{
- width:52px;height:52px;border-radius:50%;
- background:#294a3c;display:flex;align-items:center;
- justify-content:center;font-size:21px;color:#76e2ac
+ width:55px;height:55px;
+ border-radius:19px;
+ display:grid;place-items:center;
+ font-size:22px;font-weight:600;
+ flex-shrink:0;
+ position:relative;
 }
-.info{flex:1;min-width:0}
-.name{font-size:16px;margin-bottom:6px}
-.last{font-size:13px;color:#8e9aa4;white-space:nowrap;overflow:hidden}
-.time{font-size:11px;color:#84918b}
-nav{
- position:fixed;bottom:0;left:0;right:0;
- background:#171c21;display:flex;
- border-top:1px solid #293038;padding:9px 0
+.a1{background:linear-gradient(145deg,#394e78,#202c48)}
+.a2{background:linear-gradient(145deg,#70509a,#36274d)}
+.a3{background:linear-gradient(145deg,#317f75,#1c4645)}
+.a4{background:linear-gradient(145deg,#a15d53,#56352f)}
+.a5{background:linear-gradient(145deg,#637b42,#303e28)}
+.online{
+ position:absolute;right:-2px;bottom:-2px;
+ width:13px;height:13px;border-radius:50%;
+ background:var(--green);border:3px solid var(--bg);
 }
-nav button{
- flex:1;background:none;border:0;color:#89949e;
- font-size:12px;padding:7px
+.chat-info{flex:1;min-width:0}
+.chat-top{display:flex;justify-content:space-between;align-items:center}
+.chat-name{font-weight:600;font-size:15px}
+.chat-time{font-size:11px;color:#7e8a9d}
+.chat-bottom{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-top:5px;gap:8px
 }
-nav button.active{color:#63d99b}
-nav button div{font-size:21px;margin-bottom:4px}
-#chatScreen{display:none}
-#profileScreen{display:none}
+.preview{
+ color:#8793a5;font-size:13px;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+.unread{
+ min-width:20px;height:20px;border-radius:20px;
+ background:var(--green);color:#092117;
+ display:grid;place-items:center;font-size:11px;
+ font-weight:700;padding:0 5px;
+}
+.nav{
+ position:fixed;
+ bottom:18px;
+ left:50%;transform:translateX(-50%);
+ width:min(440px,calc(100% - 28px));
+ background:rgba(19,25,35,.9);
+ border:1px solid rgba(255,255,255,.09);
+ border-radius:25px;
+ backdrop-filter:blur(22px);
+ display:flex;padding:8px;
+ z-index:10;
+ box-shadow:0 20px 60px #0007;
+}
+.nav-btn{
+ flex:1;border:0;background:none;color:#778397;
+ border-radius:18px;padding:9px 5px;
+ font-size:11px;
+}
+.nav-btn .ico{font-size:20px;display:block;margin-bottom:4px}
+.nav-btn.active{
+ background:#23342e;color:var(--green);
+}
+
+.profile-card{
+ background:linear-gradient(135deg,#172438,#182a28);
+ border:1px solid var(--border);
+ border-radius:25px;padding:25px;text-align:center;
+ margin:15px 0;
+}
+.profile-avatar{
+ width:85px;height:85px;border-radius:27px;
+ background:linear-gradient(135deg,#67dfb2,#5378dc);
+ display:grid;place-items:center;
+ font-size:32px;margin:auto;
+ box-shadow:0 10px 30px #4cbb8b33;
+}
+.profile-card h2{margin:15px 0 5px;font-family:'Space Grotesk'}
+.profile-card p{color:var(--muted);margin:0}
+.settings{
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:22px;overflow:hidden;
+}
+.setting{
+ display:flex;align-items:center;gap:13px;
+ padding:17px;border-bottom:1px solid var(--border);
+ font-size:14px;
+}
+.setting:last-child{border-bottom:0}
+.setting .sicon{
+ width:37px;height:37px;border-radius:12px;
+ background:var(--surface2);display:grid;place-items:center;
+}
+.setting span:last-child{margin-left:auto;color:var(--muted)}
+
+.chat-screen{
+ position:fixed;inset:0;
+ background:#0b1018;z-index:20;
+ max-width:480px;margin:auto;
+ display:flex;flex-direction:column;
+}
+.chat-header{
+ display:flex;align-items:center;gap:12px;
+ padding:15px;border-bottom:1px solid var(--border);
+ background:#111722;
+}
+.chat-header .avatar{width:42px;height:42px;border-radius:15px}
+.chat-header-info{flex:1}
+.chat-header-info b{font-size:15px}
+.chat-header-info small{display:block;color:var(--green);margin-top:3px}
+.chat-content{
+ flex:1;padding:20px 15px;
+ overflow:auto;
+ background:
+ radial-gradient(circle at 15% 10%,#15243b66,transparent 40%),
+ radial-gradient(circle at 85% 80%,#15362c55,transparent 40%);
+}
+.date-pill{
+ text-align:center;font-size:11px;color:#8795a8;
+ margin:15px auto 25px;
+ background:#1b2531;padding:7px 13px;
+ border-radius:30px;width:max-content;
+}
+.bubble{
+ padding:12px 15px;border-radius:18px;
+ max-width:78%;font-size:14px;line-height:1.5;
+ margin:10px 0;overflow-wrap:anywhere;
+}
+.received{
+ background:#1b2532;border:1px solid #ffffff08;
+ border-bottom-left-radius:5px;
+}
+.sent{
+ margin-left:auto;
+ background:linear-gradient(135deg,#23684e,#194c3c);
+ border-bottom-right-radius:5px;
+}
+.bubble-time{
+ display:block;text-align:right;font-size:10px;
+ opacity:.6;margin-top:5px;
+}
+.composer{
+ padding:12px;display:flex;gap:9px;
+ background:#111722;border-top:1px solid var(--border);
+}
+.composer input{
+ flex:1;min-width:0;background:#1c2532;
+ border:1px solid var(--border);
+ border-radius:17px;padding:14px;color:white;
+ outline:none;
+}
+.send{
+ width:49px;height:49px;border:0;border-radius:17px;
+ background:var(--green);color:#092118;font-size:19px;
+}
+.empty{
+ text-align:center;color:var(--muted);
+ padding:40px 10px;font-size:14px;
+}
+
+@media(min-width:600px){
+ body{padding:20px 0}
+ .app{border:1px solid var(--border);border-radius:28px;background:#0c1119}
+}
 </style>
 </head>
+
 <body>
+<div class="app">
 
 <header>
- <div class="logo">2N</div>
- <button class="icon">＋</button>
+ <div class="brand">2<span>N</span></div>
+ <div class="header-actions">
+  <button class="icon-btn" onclick="showScreen('search')">⌕</button>
+  <button class="icon-btn" onclick="showScreen('profile')">☰</button>
+ </div>
 </header>
 
-<main>
-
-<div id="homeScreen" class="page">
- <div class="search">
-  🔍 <input placeholder="Search people or messages">
+<!-- HOME -->
+<section id="home" class="screen">
+ <div class="welcome">
+  <h1>Your conversations.</h1>
+  <p>Good connections, all in one place.</p>
  </div>
 
- <div class="section">MESSAGES</div>
+ <div class="searchbox" onclick="showScreen('search')">
+  <span>⌕</span><input placeholder="Search conversations or people" readonly>
+ </div>
 
- <div class="chat" onclick="openChat('Alex')">
-  <div class="avatar">A</div>
-  <div class="info">
-   <div class="name">Alex</div>
-   <div class="last">Hey! What's up?</div>
+ <div class="section-head">
+  <h3>Discover</h3><span>Explore people →</span>
+ </div>
+
+ <div class="stories">
+  <div class="story"><div class="story-ring"><div class="story-inner">＋</div></div><label>Add</label></div>
+  <div class="story"><div class="story-ring"><div class="story-inner">👩</div></div><label>Emma</label></div>
+  <div class="story"><div class="story-ring"><div class="story-inner">🧑</div></div><label>David</label></div>
+  <div class="story"><div class="story-ring"><div class="story-inner">👨</div></div><label>Ryan</label></div>
+  <div class="story"><div class="story-ring"><div class="story-inner">👩</div></div><label>Sofia</label></div>
+ </div>
+
+ <div class="section-head">
+  <h3>Messages</h3><span>All chats</span>
+ </div>
+
+ <div class="chat-list">
+  <div class="chat-item" onclick="openChat('Emma','a1','👩')">
+   <div class="avatar a1">E<div class="online"></div></div>
+   <div class="chat-info">
+    <div class="chat-top"><span class="chat-name">Emma</span><span class="chat-time">2:42 PM</span></div>
+    <div class="chat-bottom"><span class="preview">That sounds amazing! ✨</span><span class="unread">2</span></div>
+   </div>
   </div>
-  <div class="time">4:32</div>
- </div>
-
- <div class="chat" onclick="openChat('Sam')">
-  <div class="avatar">S</div>
-  <div class="info">
-   <div class="name">Sam</div>
-   <div class="last">See you tomorrow 👋</div>
+  <div class="chat-item" onclick="openChat('David','a2','D')">
+   <div class="avatar a2">D</div>
+   <div class="chat-info">
+    <div class="chat-top"><span class="chat-name">David</span><span class="chat-time">1:18 PM</span></div>
+    <div class="chat-bottom"><span class="preview">Sent you a photo</span></div>
+   </div>
   </div>
-  <div class="time">3:15</div>
- </div>
-
- <div class="chat" onclick="openChat('Rahul')">
-  <div class="avatar">R</div>
-  <div class="info">
-   <div class="name">Rahul</div>
-   <div class="last">Sent a photo</div>
+  <div class="chat-item" onclick="openChat('Ryan','a3','R')">
+   <div class="avatar a3">R<div class="online"></div></div>
+   <div class="chat-info">
+    <div class="chat-top"><span class="chat-name">Ryan</span><span class="chat-time">12:05 PM</span></div>
+    <div class="chat-bottom"><span class="preview">Are we playing today?</span><span class="unread">1</span></div>
+   </div>
   </div>
-  <div class="time">Yesterday</div>
- </div>
-
- <div class="chat" onclick="openChat('Group')">
-  <div class="avatar">👥</div>
-  <div class="info">
-   <div class="name">Friends Group</div>
-   <div class="last">Let's play tomorrow!</div>
+  <div class="chat-item" onclick="openChat('Sofia','a4','S')">
+   <div class="avatar a4">S</div>
+   <div class="chat-info">
+    <div class="chat-top"><span class="chat-name">Sofia</span><span class="chat-time">Yesterday</span></div>
+    <div class="chat-bottom"><span class="preview">Haha 😂</span></div>
+   </div>
   </div>
-  <div class="time">Yesterday</div>
- </div>
-</div>
-
-<div id="chatScreen" class="page">
- <button class="icon" onclick="goHome()">←</button>
- <h3 id="chatName"></h3>
- <div style="height:65vh;background:#141a1f;border-radius:15px;padding:15px">
-  <div style="background:#252d35;padding:12px;border-radius:14px;width:75%">
-   Hey! 👋
-  </div>
-  <div style="background:#174d38;padding:12px;border-radius:14px;width:75%;margin:15px 0 0 auto">
-   Hello!
+  <div class="chat-item" onclick="openChat('Friends Group','a5','👥')">
+   <div class="avatar a5">👥</div>
+   <div class="chat-info">
+    <div class="chat-top"><span class="chat-name">Friends Group</span><span class="chat-time">Yesterday</span></div>
+    <div class="chat-bottom"><span class="preview">Let's meet tomorrow!</span></div>
+   </div>
   </div>
  </div>
- <div class="search">
-  <input placeholder="Message..." id="msg">
-  <button onclick="sendDemo()">➤</button>
+</section>
+
+<!-- SEARCH -->
+<section id="search" class="screen hidden">
+ <div class="welcome">
+  <h1>Find people.</h1>
+  <p>Discover someone and start a conversation.</p>
  </div>
-</div>
+ <div class="searchbox">
+  <span>⌕</span><input id="searchInput" placeholder="Search username...">
+ </div>
+ <div id="searchResults" class="empty">Search users by username.</div>
+</section>
 
-<div id="profileScreen" class="page">
- <h2>My Profile</h2>
- <div class="avatar" style="width:90px;height:90px;font-size:35px">A</div>
- <h3>Anuj</h3>
- <p style="color:#89949e">@anuj</p>
- <div class="chat">⚙️ Settings</div>
- <div class="chat">🎨 Appearance</div>
- <div class="chat">🔒 Privacy</div>
- <button onclick="alert('Logout will be connected to Firebase later')">Logout</button>
-</div>
+<!-- PROFILE -->
+<section id="profile" class="screen hidden">
+ <div class="welcome"><h1>Your space.</h1><p>Account and preferences.</p></div>
+ <div class="profile-card">
+  <div class="profile-avatar">A</div>
+  <h2>Anuj</h2>
+  <p>@anuj</p>
+ </div>
+ <div class="settings">
+  <div class="setting"><div class="sicon">🎨</div>Appearance<span>›</span></div>
+  <div class="setting"><div class="sicon">🔒</div>Privacy<span>›</span></div>
+  <div class="setting"><div class="sicon">🔔</div>Notifications<span>›</span></div>
+  <div class="setting"><div class="sicon">ℹ️</div>About 2N<span>›</span></div>
+  <div class="setting"><div class="sicon">↪</div>Logout<span>›</span></div>
+ </div>
+</section>
 
-</main>
-
-<nav>
- <button class="active" onclick="tab('home')"><div>💬</div>Chats</button>
- <button onclick="tab('search')"><div>🔍</div>Search</button>
- <button onclick="tab('profile')"><div>👤</div>Profile</button>
+<!-- NAVIGATION -->
+<nav class="nav">
+ <button class="nav-btn active" onclick="showScreen('home',this)"><span class="ico">◈</span>Chats</button>
+ <button class="nav-btn" onclick="showScreen('search',this)"><span class="ico">⌕</span>Discover</button>
+ <button class="nav-btn" onclick="showScreen('profile',this)"><span class="ico">◉</span>Profile</button>
 </nav>
 
+<!-- CHAT -->
+<div id="chatScreen" class="chat-screen hidden">
+ <div class="chat-header">
+  <button class="icon-btn" onclick="closeChat()">‹</button>
+  <div id="chatAvatar" class="avatar a1">E</div>
+  <div class="chat-header-info">
+   <b id="chatTitle">Emma</b><small>Online</small>
+  </div>
+  <button class="icon-btn">⋮</button>
+ </div>
+ <div id="chatContent" class="chat-content">
+  <div class="date-pill">Today</div>
+  <div class="bubble received">Hey! How's your day going?<span class="bubble-time">2:40 PM</span></div>
+  <div class="bubble sent">Pretty good! What about yours?<span class="bubble-time">2:41 PM ✓✓</span></div>
+  <div class="bubble received">That sounds amazing! ✨<span class="bubble-time">2:42 PM</span></div>
+ </div>
+ <div class="composer">
+  <input id="messageInput" placeholder="Write a message..." onkeydown="if(event.key==='Enter')sendDemo()">
+  <button class="send" onclick="sendDemo()">➤</button>
+ </div>
+</div>
+
+</div>
+
 <script>
-function tab(t){
- document.getElementById('homeScreen').style.display=t==='home'||t==='search'?'block':'none';
- document.getElementById('profileScreen').style.display=t==='profile'?'block':'none';
- document.getElementById('chatScreen').style.display='none';
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
- event.currentTarget.classList.add('active');
+function showScreen(id,btn){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+ if(btn){
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+ }
 }
-function openChat(name){
- document.getElementById('homeScreen').style.display='none';
- document.getElementById('profileScreen').style.display='none';
- document.getElementById('chatScreen').style.display='block';
- document.getElementById('chatName').innerText=name;
+function openChat(name,avatarClass,letter){
+ document.getElementById('chatScreen').classList.remove('hidden');
+ document.getElementById('chatTitle').textContent=name;
+ const avatar=document.getElementById('chatAvatar');
+ avatar.className='avatar '+avatarClass;
+ avatar.textContent=letter;
 }
-function goHome(){
- document.getElementById('chatScreen').style.display='none';
- document.getElementById('homeScreen').style.display='block';
+function closeChat(){
+ document.getElementById('chatScreen').classList.add('hidden');
 }
 function sendDemo(){
- let m=document.getElementById('msg');
- if(m.value.trim()){
- alert('Firebase messaging will be connected next!');
- m.value='';
- }
+ const input=document.getElementById('messageInput');
+ if(!input.value.trim())return;
+ const div=document.createElement('div');
+ div.className='bubble sent';
+ div.textContent=input.value;
+ document.getElementById('chatContent').append(div);
+ input.value='';
+ document.getElementById('chatContent').scrollTop=
+ document.getElementById('chatContent').scrollHeight;
 }
 </script>
 </body>
 </html>
+ 
