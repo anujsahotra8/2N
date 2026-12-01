@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,10 +10,7 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 *{box-sizing:border-box}
-body{
- margin:0;background:#080b12;color:#f4f6fb;
- font-family:'DM Sans',sans-serif;
-}
+body{margin:0;background:#080b12;color:#f4f6fb;font-family:'DM Sans',sans-serif}
 button,input{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
@@ -20,48 +18,40 @@ button{cursor:pointer}
 .app{
  max-width:480px;margin:auto;min-height:100vh;
  padding-bottom:100px;
- background:
- radial-gradient(circle at 100% 0%,#142131 0%,transparent 35%),
- #080b12;
+ background:radial-gradient(circle at 100% 0%,#142131 0%,transparent 35%),#080b12;
 }
 header{
  display:flex;justify-content:space-between;align-items:center;
  padding:22px 22px 15px;
 }
-.brand{
- font:700 30px 'Space Grotesk';letter-spacing:-2px;
-}
+.brand{font:700 30px 'Space Grotesk';letter-spacing:-2px}
 .brand span{color:#70f0bd}
 .iconbtn{
  width:42px;height:42px;border-radius:15px;
  background:#151d29;border:1px solid #ffffff10;color:white;
 }
 .screen{padding:0 20px}
-.welcome h1{
- font:700 27px 'Space Grotesk';margin:8px 0 5px;
- letter-spacing:-1px;
-}
+.welcome h1{font:700 27px 'Space Grotesk';margin:8px 0 5px;letter-spacing:-1px}
 .muted{color:#8592a5;font-size:13px}
-.card{
- background:#111722;border:1px solid #ffffff09;
- border-radius:23px;padding:17px;margin:12px 0;
-}
+.card{background:#111722;border:1px solid #ffffff09;border-radius:23px;padding:17px;margin:12px 0}
+
 input{
  background:#171e2b;border:1px solid #ffffff0a;
- border-radius:15px;padding:14px;color:white;
- width:100%;outline:none;margin:6px 0;
+ border-radius:15px;padding:14px;color:white;width:100%;
+ outline:none;margin:6px 0;
 }
 input:focus{border-color:#70f0bd66}
+
 .btn{
  background:#70f0bd;color:#081710;border:0;
  border-radius:15px;padding:14px;width:100%;
  font-weight:700;margin:6px 0;
 }
 .secondary{background:#1a2330;color:white}
+
 .searchbox{
  display:flex;gap:8px;align-items:center;
- background:#111722;border-radius:16px;
- padding:5px 10px;margin:19px 0;
+ background:#111722;border-radius:16px;padding:5px 10px;margin:19px 0;
 }
 .searchbox input{background:transparent;border:0;margin:0}
 .searchbox button{
@@ -70,71 +60,41 @@ input:focus{border-color:#70f0bd66}
 }
 
 /* STORIES */
-.sectionTitle{
- display:flex;justify-content:space-between;
- align-items:center;margin:22px 0 13px;
- font-weight:700;
-}
-.stories{
- display:flex;gap:16px;overflow:auto;padding-bottom:8px;
- scrollbar-width:none;
-}
+.sectionTitle{display:flex;justify-content:space-between;align-items:center;margin:22px 0 13px;font-weight:700}
+.stories{display:flex;gap:16px;overflow:auto;padding-bottom:8px;scrollbar-width:none}
 .stories::-webkit-scrollbar{display:none}
-.story{
- min-width:66px;text-align:center;
-}
+.story{min-width:66px;text-align:center}
 .storyRing{
- width:62px;height:62px;border-radius:22px;
+ width:62px;height:62px;border-radius:50%;
  padding:3px;background:linear-gradient(135deg,#70f0bd,#647cff);
- margin:auto;position:relative;
+ margin:auto;
 }
 .storyInner{
- width:100%;height:100%;border-radius:19px;
- background:#18212d;display:grid;place-items:center;
- font-size:23px;
+ width:100%;height:100%;border-radius:50%;
+ background:#18212d;display:grid;place-items:center;font-size:23px;
 }
-.storyName{
- font-size:11px;color:#a6b1c2;margin-top:7px;
-}
-.addStory{
- background:#151e2b;border:1px dashed #70f0bd66;
-}
+.storyName{font-size:11px;color:#a6b1c2;margin-top:7px}
+.addStory{background:#151e2b;border:1px dashed #70f0bd66}
 
 /* CHAT LIST */
 .chatitem{
  display:flex;align-items:center;gap:13px;
- padding:13px 5px;border-bottom:1px solid #ffffff08;
- cursor:pointer;
+ padding:13px 5px;border-bottom:1px solid #ffffff08;cursor:pointer;
 }
 .chatitem:last-child{border-bottom:0}
 .avatar{
  width:53px;height:53px;border-radius:19px;
  display:grid;place-items:center;font-weight:700;font-size:20px;
- flex-shrink:0;
- background:linear-gradient(135deg,#70f0bd,#5378dc);
- color:#071710;
+ flex-shrink:0;background:linear-gradient(135deg,#70f0bd,#5378dc);color:#071710;
 }
-.avatar.a2{background:linear-gradient(135deg,#ffa98b,#e66d9c);color:#29100d}
-.avatar.a3{background:linear-gradient(135deg,#a6a4ff,#6a7fe9);color:#111}
-.avatar.a4{background:linear-gradient(135deg,#ffe18a,#ff9c59);color:#291b00}
 .info{flex:1;min-width:0}
 .name{font-weight:600;font-size:15px}
-.preview{
- color:#8996a9;font-size:13px;margin-top:5px;
- overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-}
+.preview{color:#8996a9;font-size:13px;margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .time{font-size:11px;color:#8290a3}
-.onlineDot{
- width:9px;height:9px;border-radius:50%;
- background:#70f0bd;display:inline-block;
- box-shadow:0 0 9px #70f0bd66;
-}
-.chatHeading{
- display:flex;align-items:center;justify-content:space-between;
- margin:23px 0 8px;
-}
+.onlineDot{width:9px;height:9px;border-radius:50%;background:#70f0bd;display:inline-block;box-shadow:0 0 9px #70f0bd66}
+.chatHeading{display:flex;align-items:center;justify-content:space-between;margin:23px 0 8px}
 
-/* NAVIGATION */
+/* BOTTOM NAV */
 .nav{
  position:fixed;bottom:15px;left:50%;transform:translateX(-50%);
  width:min(440px,calc(100% - 28px));
@@ -151,66 +111,42 @@ input:focus{border-color:#70f0bd66}
 /* CHAT */
 .chatScreen{
  position:fixed;inset:0;max-width:480px;margin:auto;
- background:#0b1018;z-index:10;
- display:flex;flex-direction:column;
+ background:#0b1018;z-index:10;display:flex;flex-direction:column;
 }
 .chatHeader{
- padding:13px;background:#111722;
- display:flex;align-items:center;gap:12px;
+ padding:13px;background:#111722;display:flex;align-items:center;gap:12px;
  border-bottom:1px solid #ffffff08;
 }
 .chatHeader .avatar{width:43px;height:43px;border-radius:15px}
 .chatContent{
  flex:1;overflow:auto;padding:17px;
- background:
- radial-gradient(circle at 0% 100%,#14251f33,transparent 35%),
- #0b1018;
+ background:radial-gradient(circle at 0% 100%,#14251f33,transparent 35%),#0b1018;
 }
 .bubble{
- padding:12px 15px;border-radius:19px;
- margin:9px 0;max-width:82%;overflow-wrap:anywhere;
- font-size:14px;line-height:1.5;
+ padding:12px 15px;border-radius:19px;margin:9px 0;
+ max-width:82%;overflow-wrap:anywhere;font-size:14px;line-height:1.5;
 }
 .received{background:#1b2532;border-bottom-left-radius:6px}
-.sent{
- background:linear-gradient(135deg,#237a55,#18583d);
- margin-left:auto;border-bottom-right-radius:6px;
-}
-.composer{
- display:flex;padding:12px;gap:8px;
- background:#111722;align-items:center;
-}
+.sent{background:linear-gradient(135deg,#237a55,#18583d);margin-left:auto;border-bottom-right-radius:6px}
+.composer{display:flex;padding:12px;gap:8px;background:#111722;align-items:center}
 .composer input{flex:1;margin:0}
 .sendBtn{
  width:48px;height:48px;border:0;border-radius:16px;
  background:#70f0bd;color:#071710;font-size:20px;
 }
-.backBtn{
- width:40px;height:40px;border-radius:14px;
- border:0;background:#202a37;color:white;font-size:20px;
-}
 
 /* PROFILE */
 .profileHero{text-align:center;padding:25px 10px}
 .profileAvatar{
- width:85px;height:85px;border-radius:28px;
- margin:0 auto 13px;
- display:grid;place-items:center;
- background:linear-gradient(135deg,#70f0bd,#5378dc);
+ width:85px;height:85px;border-radius:28px;margin:0 auto 13px;
+ display:grid;place-items:center;background:linear-gradient(135deg,#70f0bd,#5378dc);
  color:#071710;font-size:30px;font-weight:bold;
 }
-.profileRow{
- display:flex;align-items:center;gap:13px;
- padding:15px 5px;border-bottom:1px solid #ffffff08;
-}
+.profileRow{display:flex;align-items:center;gap:13px;padding:15px 5px;border-bottom:1px solid #ffffff08}
 .profileRow:last-child{border:0}
-.profileIcon{
- width:42px;height:42px;background:#1a2330;
- border-radius:14px;display:grid;place-items:center;
-}
-.empty{
- text-align:center;padding:30px 10px;color:#8592a5;
-}
+.profileIcon{width:42px;height:42px;background:#1a2330;border-radius:14px;display:grid;place-items:center}
+
+.empty{text-align:center;padding:30px 10px;color:#8592a5}
 </style>
 </head>
 
@@ -247,14 +183,7 @@ input:focus{border-color:#70f0bd66}
   <p class="muted">Good connections, all in one place.</p>
  </div>
 
- <div class="searchbox">
-  <input id="searchInput" placeholder="Find someone by username">
-  <button onclick="searchUsers()">Find</button>
- </div>
-
- <div id="results"></div>
-
- <!-- STORIES DESIGN -->
+ <!-- STORIES -->
  <div class="sectionTitle">
   <span>Moments</span>
   <span class="muted">Stories</span>
@@ -262,27 +191,21 @@ input:focus{border-color:#70f0bd66}
 
  <div class="stories">
   <div class="story">
-   <div class="storyRing addStory">
-    <div class="storyInner">＋</div>
-   </div>
+   <div class="storyRing addStory"><div class="storyInner">＋</div></div>
    <div class="storyName">Your story</div>
   </div>
-
   <div class="story">
    <div class="storyRing"><div class="storyInner">E</div></div>
    <div class="storyName">Emma</div>
   </div>
-
   <div class="story">
    <div class="storyRing"><div class="storyInner">D</div></div>
    <div class="storyName">David</div>
   </div>
-
   <div class="story">
    <div class="storyRing"><div class="storyInner">R</div></div>
    <div class="storyName">Ryan</div>
   </div>
-
   <div class="story">
    <div class="storyRing"><div class="storyInner">S</div></div>
    <div class="storyName">Sofia</div>
@@ -297,6 +220,22 @@ input:focus{border-color:#70f0bd66}
  <div class="card" id="chatList">
   <div class="empty">Loading conversations...</div>
  </div>
+</section>
+
+<!-- SEARCH TAB -->
+<section id="search" class="screen hidden">
+ <div class="welcome">
+  <h1>Discover.</h1>
+  <p class="muted">Find people and start conversations.</p>
+ </div>
+
+ <div class="searchbox">
+  <input id="searchInput" placeholder="Search username"
+   onkeydown="if(event.key==='Enter')searchUsers()">
+  <button onclick="searchUsers()">Find</button>
+ </div>
+
+ <div id="results"></div>
 </section>
 
 <!-- PROFILE -->
@@ -329,9 +268,10 @@ input:focus{border-color:#70f0bd66}
  <button class="btn secondary" onclick="logout()">Logout</button>
 </section>
 
-<!-- NAV -->
+<!-- BOTTOM NAVIGATION -->
 <nav id="nav" class="nav hidden">
- <button class="active" onclick="showScreen('home',this)">◈ Chats</button>
+ <button class="active" onclick="showScreen('home',this)">◈ Home</button>
+ <button onclick="showScreen('search',this)">⌕ Search</button>
  <button onclick="showScreen('profile',this)">◉ Profile</button>
 </nav>
 
@@ -359,7 +299,6 @@ input:focus{border-color:#70f0bd66}
 </div>
 
 <script type="module">
-
 import {initializeApp}
 from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 
@@ -394,17 +333,21 @@ let stopChats=null;
 
 const $=id=>document.getElementById(id);
 
-function status(t){$("status").textContent=t}
-
 window.showScreen=(id,btn)=>{
  $("home").classList.add("hidden");
+ $("search").classList.add("hidden");
  $("profile").classList.add("hidden");
+
  $(id).classList.remove("hidden");
 
  if(btn){
   document.querySelectorAll(".nav button")
-  .forEach(b=>b.classList.remove("active"));
+   .forEach(b=>b.classList.remove("active"));
   btn.classList.add("active");
+ }
+
+ if(id==="search"){
+  setTimeout(()=> $("searchInput").focus(),100);
  }
 };
 
@@ -426,7 +369,7 @@ window.signup=async()=>{
    createdAt:serverTimestamp()
   });
 
- }catch(e){status(e.message)}
+ }catch(e){$("status").textContent=e.message}
 };
 
 window.login=async()=>{
@@ -434,7 +377,7 @@ window.login=async()=>{
   await signInWithEmailAndPassword(
    auth,$("email").value.trim(),$("password").value
   );
- }catch(e){status(e.message)}
+ }catch(e){$("status").textContent=e.message}
 };
 
 window.logout=async()=>{
@@ -465,7 +408,6 @@ onAuthStateChanged(auth,async user=>{
    }
 
    loadChats();
-
   }catch(e){
    console.error(e);
   }
@@ -476,6 +418,7 @@ onAuthStateChanged(auth,async user=>{
 
   $("auth").classList.remove("hidden");
   $("home").classList.add("hidden");
+  $("search").classList.add("hidden");
   $("profile").classList.add("hidden");
   $("nav").classList.add("hidden");
   $("chatScreen").classList.add("hidden");
@@ -554,15 +497,13 @@ async function openChat(uid,name){
      const d=m.data();
      const b=document.createElement("div");
 
-     b.className="bubble "+
-      (d.senderId===me.uid?"sent":"received");
-
+     b.className="bubble "+(d.senderId===me.uid?"sent":"received");
      b.textContent=d.text;
+
      $("chatContent").append(b);
     });
 
     $("chatContent").scrollTop=$("chatContent").scrollHeight;
-
    },
    e=>alert("Message loading error: "+e.message)
   );
@@ -649,7 +590,6 @@ function loadChats(){
   e=>console.error("Chat list error:",e)
  );
 }
-
 </script>
 </body>
 </html>
