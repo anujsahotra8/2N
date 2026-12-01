@@ -103,9 +103,7 @@ window.signup=async()=>{
   if(!/^[a-zA-Z0-9_]{3,20}$/.test(username))
    throw Error("Username must be 3–20 letters, numbers or underscores.");
 
-  const existing=await getDocs(query(collection(db,"users"),
-    where("usernameLower","==",username.toLowerCase())));
-  if(!existing.empty) throw Error("Username already taken.");
+   // Skip username lookup temporarily
 
   const result=await createUserWithEmailAndPassword(auth,email,password);
   await setDoc(doc(db,"users",result.user.uid),{
