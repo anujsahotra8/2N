@@ -1,232 +1,173 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2N Messenger</title>
+<title>2N</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101713;color:#f1f5f2;font-family:Arial}
-header{padding:18px;background:#17251d;font-size:24px;font-weight:bold;color:#55df91}
-main{max-width:600px;margin:auto;padding:18px}
-input,button{width:100%;padding:13px;margin:7px 0;border:0;border-radius:9px;font-size:15px}
-input{background:#25332b;color:white}
-button{background:#38c879;color:#092013;font-weight:bold}
-.secondary{background:#29382f;color:white}
-.hidden{display:none}
-.card{background:#1c2921;padding:14px;border-radius:12px;margin:10px 0}
-#messages{height:48vh;overflow:auto;background:#17231b;padding:10px;border-radius:10px}
-.msg{background:#294334;padding:10px;border-radius:10px;margin:8px 0;max-width:85%;overflow-wrap:anywhere}
-.mine{margin-left:auto;background:#176b43}
-small{color:#a8b8ad}
+body{
+ margin:0;background:#101418;color:#e8eaed;
+ font-family:Arial,sans-serif
+}
+header{
+ height:65px;padding:0 18px;display:flex;
+ align-items:center;justify-content:space-between;
+ background:#171c21;border-bottom:1px solid #252c32
+}
+.logo{font-size:26px;font-weight:bold;color:#62d99b}
+.icon{font-size:22px;background:none;color:#ddd;border:0}
+main{max-width:650px;margin:auto}
+.page{padding:16px}
+.search{
+ background:#20262d;border-radius:14px;
+ padding:13px;margin:12px 0 20px
+}
+.search input{
+ background:none;border:0;color:white;
+ outline:none;width:90%;font-size:16px
+}
+.section{font-size:13px;color:#89949e;margin:18px 5px}
+.chat{
+ display:flex;align-items:center;padding:13px 5px;
+ border-bottom:1px solid #222a30;gap:13px
+}
+.avatar{
+ width:52px;height:52px;border-radius:50%;
+ background:#294a3c;display:flex;align-items:center;
+ justify-content:center;font-size:21px;color:#76e2ac
+}
+.info{flex:1;min-width:0}
+.name{font-size:16px;margin-bottom:6px}
+.last{font-size:13px;color:#8e9aa4;white-space:nowrap;overflow:hidden}
+.time{font-size:11px;color:#84918b}
+nav{
+ position:fixed;bottom:0;left:0;right:0;
+ background:#171c21;display:flex;
+ border-top:1px solid #293038;padding:9px 0
+}
+nav button{
+ flex:1;background:none;border:0;color:#89949e;
+ font-size:12px;padding:7px
+}
+nav button.active{color:#63d99b}
+nav button div{font-size:21px;margin-bottom:4px}
+#chatScreen{display:none}
+#profileScreen{display:none}
 </style>
 </head>
 <body>
-<header>2N Messenger</header>
+
+<header>
+ <div class="logo">2N</div>
+ <button class="icon">＋</button>
+</header>
+
 <main>
-<section id="auth">
-<h2>Welcome to 2N</h2>
-<input id="email" type="email" placeholder="Email">
-<input id="password" type="password" placeholder="Password">
-<input id="username" placeholder="Username (for new accounts)">
-<button onclick="signup()">Create account</button>
-<button class="secondary" onclick="login()">Login</button>
-<p id="status"></p>
-</section>
 
-<section id="app" class="hidden">
-<div id="tabs">
-<button onclick="showChats()">Chats</button>
-<button class="secondary" onclick="showAccount()">My account</button>
+<div id="homeScreen" class="page">
+ <div class="search">
+  🔍 <input placeholder="Search people or messages">
+ </div>
+
+ <div class="section">MESSAGES</div>
+
+ <div class="chat" onclick="openChat('Alex')">
+  <div class="avatar">A</div>
+  <div class="info">
+   <div class="name">Alex</div>
+   <div class="last">Hey! What's up?</div>
+  </div>
+  <div class="time">4:32</div>
+ </div>
+
+ <div class="chat" onclick="openChat('Sam')">
+  <div class="avatar">S</div>
+  <div class="info">
+   <div class="name">Sam</div>
+   <div class="last">See you tomorrow 👋</div>
+  </div>
+  <div class="time">3:15</div>
+ </div>
+
+ <div class="chat" onclick="openChat('Rahul')">
+  <div class="avatar">R</div>
+  <div class="info">
+   <div class="name">Rahul</div>
+   <div class="last">Sent a photo</div>
+  </div>
+  <div class="time">Yesterday</div>
+ </div>
+
+ <div class="chat" onclick="openChat('Group')">
+  <div class="avatar">👥</div>
+  <div class="info">
+   <div class="name">Friends Group</div>
+   <div class="last">Let's play tomorrow!</div>
+  </div>
+  <div class="time">Yesterday</div>
+ </div>
 </div>
 
-<div id="chatPage">
-<h3>Find users</h3>
-<input id="searchName" placeholder="Search exact username">
-<button onclick="searchUser()">Search</button>
-<div id="searchResults"></div>
-<h3>Your conversations</h3>
-<div id="chatList"></div>
+<div id="chatScreen" class="page">
+ <button class="icon" onclick="goHome()">←</button>
+ <h3 id="chatName"></h3>
+ <div style="height:65vh;background:#141a1f;border-radius:15px;padding:15px">
+  <div style="background:#252d35;padding:12px;border-radius:14px;width:75%">
+   Hey! 👋
+  </div>
+  <div style="background:#174d38;padding:12px;border-radius:14px;width:75%;margin:15px 0 0 auto">
+   Hello!
+  </div>
+ </div>
+ <div class="search">
+  <input placeholder="Message..." id="msg">
+  <button onclick="sendDemo()">➤</button>
+ </div>
 </div>
 
-<div id="messagePage" class="hidden">
-<button class="secondary" onclick="showChats()">← Back</button>
-<h3 id="chatTitle">Chat</h3>
-<div id="messages"></div>
-<input id="messageInput" placeholder="Write a message">
-<button onclick="sendMessage()">Send</button>
+<div id="profileScreen" class="page">
+ <h2>My Profile</h2>
+ <div class="avatar" style="width:90px;height:90px;font-size:35px">A</div>
+ <h3>Anuj</h3>
+ <p style="color:#89949e">@anuj</p>
+ <div class="chat">⚙️ Settings</div>
+ <div class="chat">🎨 Appearance</div>
+ <div class="chat">🔒 Privacy</div>
+ <button onclick="alert('Logout will be connected to Firebase later')">Logout</button>
 </div>
 
-<div id="accountPage" class="hidden">
-<h2>My account</h2>
-<div class="card" id="profile"></div>
-<button class="secondary" onclick="logout()">Logout</button>
-</div>
-</section>
 </main>
 
-<script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,
-onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-import {getFirestore,doc,setDoc,getDoc,collection,query,where,
-getDocs,addDoc,onSnapshot,orderBy,serverTimestamp} from
-"https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+<nav>
+ <button class="active" onclick="tab('home')"><div>💬</div>Chats</button>
+ <button onclick="tab('search')"><div>🔍</div>Search</button>
+ <button onclick="tab('profile')"><div>👤</div>Profile</button>
+</nav>
 
-// Replace this object with your Firebase project's config.
-
-const firebaseConfig = {
-  apiKey: "AIzaSyAh3YW1OiUQY2Odnsh9mftflCYhHJGqQn4",
-  authDomain: "n-chat-17f5c.firebaseapp.com",
-  projectId: "n-chat-17f5c",
-  storageBucket: "n-chat-17f5c.firebasestorage.app",
-  messagingSenderId: "527245499426",
-  appId: "1:527245499426:web:f3209321a42f420909be7b"
-};
-  
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-let currentUser=null, currentChat=null;
-let stopMessages=null, stopChats=null;
-
-const $ = id => document.getElementById(id);
-function status(message){$("status").textContent=message;}
-
-window.signup=async()=>{
- try{
-  const email=$("email").value.trim();
-  const password=$("password").value;
-  const username=$("username").value.trim();
-  if(!/^[a-zA-Z0-9_]{3,20}$/.test(username))
-   throw Error("Username must be 3–20 letters, numbers or underscores.");
-
-   // Skip username lookup temporarily
-
-  const result=await createUserWithEmailAndPassword(auth,email,password);
-  await setDoc(doc(db,"users",result.user.uid),{
-   username,usernameLower:username.toLowerCase(),
-   email,createdAt:serverTimestamp()
-  });
- }catch(e){status(e.message);}
-};
-
-window.login=async()=>{
- try{
-  await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
- }catch(e){status(e.message);}
-};
-
-window.logout=()=>signOut(auth);
-
-onAuthStateChanged(auth,async user=>{
- currentUser=user;
- if(user){
-  $("auth").classList.add("hidden");
-  $("app").classList.remove("hidden");
-  const profile=await getDoc(doc(db,"users",user.uid));
-  $("profile").textContent=profile.exists()
-   ? profile.data().username+" • "+user.email : user.email;
-  loadChats();
- }else{
-  if(stopChats)stopChats();
-  if(stopMessages)stopMessages();
-  $("app").classList.add("hidden");
-  $("auth").classList.remove("hidden");
- }
-});
-
-window.showChats=()=>{
- $("chatPage").classList.remove("hidden");
- $("messagePage").classList.add("hidden");
- $("accountPage").classList.add("hidden");
-};
-window.showAccount=()=>{
- $("chatPage").classList.add("hidden");
- $("messagePage").classList.add("hidden");
- $("accountPage").classList.remove("hidden");
-};
-
-window.searchUser=async()=>{
- try{
-  const name=$("searchName").value.trim().toLowerCase();
-  if(!name)throw Error("Enter a username.");
-  const result=await getDocs(query(collection(db,"users"),
-   where("usernameLower","==",name)));
-  $("searchResults").innerHTML="";
-  if(result.empty){$("searchResults").textContent="User not found.";return;}
-  result.forEach(item=>{
-   if(item.id===currentUser.uid)return;
-   const button=document.createElement("button");
-   button.textContent="@"+item.data().username+" — Message";
-   button.onclick=()=>openChat(item.id,item.data().username);
-   $("searchResults").append(button);
-  });
- }catch(e){$("searchResults").textContent=e.message;}
-};
-
-function chatId(a,b){return [a,b].sort().join("_");}
-
-async function openChat(otherId,username){
- try{
-  const id=chatId(currentUser.uid,otherId);
-  const chatRef=doc(db,"conversations",id);
-  const existing=await getDoc(chatRef);
-  if(!existing.exists()){
-   await setDoc(chatRef,{participants:[currentUser.uid,otherId],
-    createdAt:serverTimestamp()});
-  }
-  currentChat=id;
-  $("chatTitle").textContent="@"+username;
-  $("chatPage").classList.add("hidden");
-  $("accountPage").classList.add("hidden");
-  $("messagePage").classList.remove("hidden");
-  if(stopMessages)stopMessages();
-  stopMessages=onSnapshot(query(collection(db,"conversations",id,"messages"),
-   orderBy("createdAt")),snapshot=>{
-    $("messages").innerHTML="";
-    snapshot.forEach(item=>{
-     const data=item.data();
-     const div=document.createElement("div");
-     div.className="msg"+(data.senderId===currentUser.uid?" mine":"");
-     div.textContent=data.text;
-     $("messages").append(div);
-    });
-    $("messages").scrollTop=$("messages").scrollHeight;
-   },e=>alert(e.message));
- }catch(e){alert(e.message);}
+<script>
+function tab(t){
+ document.getElementById('homeScreen').style.display=t==='home'||t==='search'?'block':'none';
+ document.getElementById('profileScreen').style.display=t==='profile'?'block':'none';
+ document.getElementById('chatScreen').style.display='none';
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ event.currentTarget.classList.add('active');
 }
-
-window.sendMessage=async()=>{
- try{
-  const text=$("messageInput").value.trim();
-  if(!text||!currentChat)return;
-  $("messageInput").value="";
-  await addDoc(collection(db,"conversations",currentChat,"messages"),{
-   text,senderId:currentUser.uid,createdAt:serverTimestamp()
-  });
- }catch(e){alert(e.message);}
-};
-
-function loadChats(){
- if(stopChats)stopChats();
- stopChats=onSnapshot(query(collection(db,"conversations"),
-  where("participants","array-contains",currentUser.uid)),async snapshot=>{
-   $("chatList").innerHTML="";
-   for(const item of snapshot.docs){
-    const otherId=item.data().participants.find(id=>id!==currentUser.uid);
-    if(!otherId)continue;
-    const user=await getDoc(doc(db,"users",otherId));
-    if(!user.exists())continue;
-    const button=document.createElement("button");
-    button.className="secondary";
-    button.textContent="@"+user.data().username;
-    button.onclick=()=>openChat(otherId,user.data().username);
-    $("chatList").append(button);
-   }
-  },e=>console.error(e));
+function openChat(name){
+ document.getElementById('homeScreen').style.display='none';
+ document.getElementById('profileScreen').style.display='none';
+ document.getElementById('chatScreen').style.display='block';
+ document.getElementById('chatName').innerText=name;
+}
+function goHome(){
+ document.getElementById('chatScreen').style.display='none';
+ document.getElementById('homeScreen').style.display='block';
+}
+function sendDemo(){
+ let m=document.getElementById('msg');
+ if(m.value.trim()){
+ alert('Firebase messaging will be connected next!');
+ m.value='';
+ }
 }
 </script>
 </body>
