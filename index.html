@@ -23,11 +23,9 @@
     <div class="auth-card">
       <div class="auth-logo"><div class="brand-mark">2N</div><div class="brand">2N <small>YOUR SPACE. YOUR PEOPLE.</small></div></div>
       <h1 id="authTitle">Welcome back.</h1><p id="authSubtitle">Sign in to continue your conversations.</p>
-      <div id="signupNameWrap" class="hidden"><label class="field-label" for="authUsername">Username</label><input class="field" id="authUsername" maxlength="20" placeholder="e.g. anuj_15" autocomplete="username"></div>
-      <label class="field-label" for="authEmail">Email</label><input class="field" id="authEmail" type="email" placeholder="you@example.com" autocomplete="email">
-      <label class="field-label" for="authPassword">Password</label><input class="field" id="authPassword" type="password" placeholder="At least 6 characters" autocomplete="current-password">
-      <button class="primary" id="authSubmit" style="width:100%;margin-top:18px">Sign in</button><div class="auth-error" id="authError"></div>
-      <div class="auth-switch"><span id="authSwitchText">New to 2N?</span> <button class="link-btn" id="authSwitch">Create account</button></div>
+      <p style="margin:0 0 18px;color:var(--muted);font-size:13px">Sign in securely with your Google account.</p>
+      <button class="primary" id="googleSignInBtn" type="button" style="width:100%;margin-top:8px;background:#f8fafc;color:#17211c;box-shadow:none;display:flex;align-items:center;justify-content:center;gap:11px"><span style="font-size:19px;font-weight:800">G</span> Continue with Google</button>
+      <div class="auth-error" id="authError" role="alert"></div>
     </div>
   </div>
 
@@ -65,4 +63,6 @@
       </div>
       <div class="panel"><h3>Appearance</h3><div class="settings-row"><div><strong>Light appearance</strong><small>Switch between dark and light mode.</small></div><button id="themeToggle" class="toggle" aria-label="Toggle light appearance"></button></div></div>
       <div class="panel"><h3>Choose your backgrounds</h3><p class="subtle" style="margin:0;line-height:1.55">Pick from the official 2N background collection. New designs are added by the admin.</p>
-        <div class="settings-row"><div><strong>App background</strong><small>Changes the background across 2N.</small></div><button class="secondary" id="chooseAppBg
+        <div class="settings-row"><div><strong>App background</strong><small>Changes the background across 2N.</small></div><button class="secondary" id="chooseAppBg">Choose</button></div>
+        <div class="settings-row"><div><strong>Chat background</strong><small>Changes the wallpaper behind messages.</small></div><button class="secondary" id="chooseChatBg">Choose</button></div>
+        <div id="backgroundPicker" class="hidden"><div class="form-row" style="margin-top:12px"><button class="pill selected" data-bg-filter="all">All</button><button cl
