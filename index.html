@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#07110f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
   <title>2N — Messages</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -102,7 +106,8 @@
   <section id="storyAddPanel" class="story-add-panel"><div class="sheet"><div class="sheet-head"><h3>Create a story</h3><button class="close-sheet" id="closeStoryAdd">×</button></div><div class="subtle">Choose a photo and add an optional caption. It will be available for 24 hours.</div><label class="field-label" for="storyFile">Photo</label><input id="storyFile" type="file" accept="image/*" class="field"><img id="storyPreview" class="preview-image hidden" alt="Story preview"><label class="field-label" for="storyCaptionInput">Caption</label><textarea id="storyCaptionInput" class="field" rows="2" maxlength="180" placeholder="Add a caption…" style="resize:vertical"></textarea><button id="publishStoryBtn" class="primary" style="width:100%;margin-top:15px">Share story</button><div id="storyUploadStatus" class="subtle" style="margin-top:9px"></div></div></section>
   <div id="toast" class="toast"></div>
 
-  <script type="module">
+  <script>if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+<script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
     import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
     import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, writeBatch, runTransaction, doc, setDoc, getDoc, updateDoc, collection, addDoc, query, where, onSnapshot, orderBy, serverTimestamp, Timestamp, getDocs, limit, deleteDoc, deleteField } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js';
