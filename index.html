@@ -28,7 +28,8 @@
   </style>
 </head>
 <body>
-  <div id="authScreen" class="auth-wrap">
+  <div id="splash" style="position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--bg)"><img src="icon-192.png" width="96" height="96" alt="" style="border-radius:22px"></div>
+  <div id="authScreen" class="auth-wrap hidden">
     <div class="auth-card">
       <div class="auth-logo"><div class="brand-mark">2N</div><div class="brand">2N <small>YOUR SPACE. YOUR PEOPLE.</small></div></div>
       <h1 id="authTitle">Welcome back.</h1><p id="authSubtitle">Sign in to continue your conversations.</p>
@@ -284,12 +285,14 @@
       return messages[code] || err?.message || 'Something went wrong. Please try again.';
     }
 
+    function hideSplash() { const el = $('splash'); if (el) el.remove(); }
+    setTimeout(hideSplash, 6000);
     onAuthStateChanged(auth, async user => {
       if (!user) {
         state.user = null; state.profile = null;
         $('authPassword').value = ''; { const b = $('googleSignInBtn'); b.disabled = false; b.innerHTML = '<span style="font-size:19px;font-weight:800">G</span> Continue with Google'; }
         stopListeners();
-        $('app').classList.add('hidden'); $('authScreen').classList.remove('hidden');
+        $('app').classList.add('hidden'); $('authScreen').classList.remove('hidden'); hideSplash();
         closeChat(); closeStoryViewer();
         return;
       }
@@ -315,7 +318,7 @@
         applyPreferences();
         renderSettings();
         startListeners();
-      } catch (err) { toast(errorMessage(err)); }
+      } catch (err) { toast(errorMessage(err)); } finally { hideSplash(); }
     });
 
     function cleanUsername(v) { return String(v || '').toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 18); }
